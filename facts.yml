@@ -1,0 +1,11 @@
+- name: Create vms on Proxmox
+  hosts: Router1
+  vars_files:
+    - secrets.yml
+    - vars/hosts.yml 
+  become: true  
+
+  tasks:
+    - name: Print all available facts
+      ansible.builtin.debug:
+       var: ansible_facts

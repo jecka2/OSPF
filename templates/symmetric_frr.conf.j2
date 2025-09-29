@@ -1,0 +1,42 @@
+frr version 8.1
+frr defaults traditional
+hostname {{ ansible_facts['hostname'] }}
+log syslog informational
+no ipv6 forwarding
+service integrated-vtysh-config
+
+interface enp0s18
+description {{ ansible_facts['hostname'] }}-{{ next }}
+ip address {{ ansible_facts['eth0']['ipv4']['address'] }}/{{ ansible_facts['eth0']['ipv4']['prefix'] }}
+ip ospf mtu-ignore
+!ip ospf cost 1000
+ip ospf hello-interval 10
+ip ospf dead-interval 30
+
+interface enp0s19
+description {{ ansible_facts['hostname'] }}-{{ previus }}
+ip address {{ ansible_facts['eth1']['ipv4']['address'] }}/{{ ansible_facts['eth1']['ipv4']['prefix'] }}
+ip ospf mtu-ignore
+!ip ospf cost 45
+ip ospf hello-interval 10
+ip ospf dead-interval 30
+
+interface enp0s20
+description net_{{ ansible_facts['hostname'] }}
+ip address {{ ansible_facts['eth2']['ipv4']['address'] }}/{{ ansible_facts['eth2']['ipv4']['prefix'] }}
+ip ospf mtu-ignore
+!ip ospf cost 45
+ip ospf hello-interval 10
+ip ospf dead-interval 30 
+
+router ospf
+router-id {{ router_id }}
+network {{ ansible_facts['eth0']['ipv4']['address'] }}/{{ ansible_facts['eth0']['ipv4']['prefix'] }} area 0
+network {{ ansible_facts['eth1']['ipv4']['address'] }}/{{ ansible_facts['eth1']['ipv4']['prefix'] }} area 0
+network {{ ansible_facts['eth2']['ipv4']['address'] }}/{{ ansible_facts['eth2']['ipv4']['prefix'] }} area 0 
+neighbor {{nextip}}
+neighbor {{prvip}}
+
+log file /var/log/frr/frr.log
+default-information originate always
+

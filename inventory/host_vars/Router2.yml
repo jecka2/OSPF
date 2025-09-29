@@ -1,0 +1,5 @@
+router_id: "2.2.2.2"
+next: "Router3"
+nextip: "10.0.11.2"
+previus: "Router1"
+prvip: "10.0.10.1"
