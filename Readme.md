@@ -55,7 +55,7 @@ jecka@debian:~/git/OSPF$ ansible-playbook Configure_vm.yml --extra-vars "status=
 - ROUTER1 видит через своего соседа ROUTER2(10.0.10.2) сеть 192.168.20.0/30
 - ROUTER1 видит через своих  соседа ROUTER3(10.0.12.2) сеть 192.168.30.0/30
 
-![Router1](screenshots\Router1_default.png)
+![Router1](screenshots/Router1_default.png)
 
 При отключении интерфейса 10.0.12.1 мы продолжаем видеть сеть  192.168.30.0/30 через соседа ROUTER2(10.0.10.2)
 
