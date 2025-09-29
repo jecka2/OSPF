@@ -1,5 +1,5 @@
 router_id: "2.2.2.2"
-next: "Router3"
+next: "Router1"
 nextip: "10.0.11.2"
-previus: "Router1"
+previus: "Router3"
 prvip: "10.0.10.1"
