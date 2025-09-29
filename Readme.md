@@ -59,8 +59,8 @@ jecka@debian:~/git/OSPF$ ansible-playbook Configure_vm.yml --extra-vars "status=
 
 При отключении интерфейса 10.0.12.1 мы продолжаем видеть сеть  192.168.30.0/30 через соседа ROUTER2(10.0.10.2)
 
-![Router1](screenshots\eth1_down.png)
-![Router1](screenshots\router1.png)
+![Router1](screenshots/eth1_down.png)
+![Router1](screenshots/router1.png)
 
 #### 1.2.1 Настраиваем асинхронный режим
 
@@ -69,7 +69,7 @@ jecka@debian:~/git/OSPF$ ansible-playbook Configure_vm.yml --extra-vars "status=
 ```
 При выполнении данного плейбука мы передадим параметр "status" в связи с изменением данного папраметра настройка frr не хосте ROUTER1 изменится.  И "стоимость" канал между ROUTER1 и ROUTER3 возрастет
 
-![Router1](screenshots\Unsymetric.png)
+![Router1](screenshots/Unsymetric.png)
 
 
 
@@ -82,8 +82,8 @@ jecka@debian:~/git/OSPF$ ansible-playbook Configure_vm.yml --extra-vars "status=
 
 
 
-![Router1](screenshots\symmetrical.png)
+![Router1](screenshots/symmetrical.png)
 
 А так же снятый TCPDUMP  на  Router2
 
-![Router2](screenshots\tcpdump.png)
+![Router2](screenshots/tcpdump.png)
